@@ -1,0 +1,13 @@
+.author-portrait-frame {
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+}
+
+.author-credential-card {
+    background-color: var(--brand-burgundy-dark);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+.author-quote-box {
+    background-color: var(--surface-cream-dim);
+    border-left: 3px solid var(--brand-burgundy);
+}

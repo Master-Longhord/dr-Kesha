@@ -1,0 +1,52 @@
+@theme {
+    /* Core Brand Swatches */
+    --color-burgundy-900: #360c16;
+    --color-burgundy-800: #481522;
+    --color-burgundy-700: #5c2230;
+    --color-plum-700: #653852;
+    --color-terracotta: #9e4734;
+    --color-olive-700: #606528;
+
+    /* Light Tints Derived from Brand Swatches */
+    --color-cream: #fbf7ee;
+    --color-sand: #f3ece0;
+    --color-tint-terracotta: #f5e3dc;
+    --color-tint-burgundy: #efe1e5;
+    --color-tint-olive: #ecead8;
+    --color-tint-plum: #efe7ed;
+
+    /* Warm Ink & Text */
+    --color-ink: #261d1b;
+    --color-ink-muted: #6a5d59;
+
+    /* Legacy Aliases for BookSection Compatibility */
+    --color-surface-parchment: #fbf7ee;
+    --color-surface-dim: #f3ece0;
+    --color-text-primary: #261d1b;
+    --color-text-muted: #6a5d59;
+    --color-gold-500: #c88e70;
+    --color-gold-300: #d9a78c;
+    --color-gold-100: #f3ece0;
+    --color-olive-dark: #2b3014;
+    --color-olive-light: #e2e4c4;
+    --color-olive-soft: #bfc499;
+
+    /* Fonts */
+    --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-serif: 'Playfair Display', Georgia, serif;
+    --font-script: 'Caveat', cursive;
+    --font-script: 'Allura', cursive;
+}
+
+:root {
+    --brand-burgundy-dark: #360c16;
+    --brand-burgundy: #481522;
+    --brand-terracotta: #9e4734;
+    --brand-olive: #606528;
+    --brand-plum: #653852;
+
+    --surface-cream: #fbf7ee;
+    --surface-sand: #f3ece0;
+    --text-ink: #261d1b;
+    --text-muted: #6a5d59;
+}

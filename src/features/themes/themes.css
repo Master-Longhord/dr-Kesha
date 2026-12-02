@@ -1,0 +1,66 @@
+/* Burgundy duotone coating for all backdrop & floating editorial images */
+.burgundy-coated-img {
+    filter: grayscale(100%) contrast(1.22) brightness(0.84);
+}
+
+.burgundy-coat-overlay {
+    background: linear-gradient(160deg,
+            rgba(101, 56, 82, 0.35) 0%,
+            rgba(72, 21, 34, 0.72) 55%,
+            rgba(54, 12, 22, 0.88) 100%);
+    mix-blend-mode: multiply;
+}
+
+.burgundy-coat-tint {
+    background: radial-gradient(circle at 40% 35%,
+            rgba(212, 175, 55, 0.08) 0%,
+            rgba(72, 21, 34, 0.42) 65%,
+            rgba(36, 6, 13, 0.72) 100%);
+}
+
+.curtain-photo-scrim {
+    background: radial-gradient(circle at center,
+            rgba(72, 21, 34, 0.35) 0%,
+            rgba(45, 9, 18, 0.78) 72%,
+            rgba(27, 4, 9, 0.92) 100%),
+        linear-gradient(to top,
+            rgba(27, 4, 9, 0.9) 0%,
+            transparent 45%,
+            rgba(27, 4, 9, 0.55) 100%);
+}
+
+.explore-stacked-curtain {
+    background: linear-gradient(180deg,
+            #2d0912 0%,
+            var(--brand-burgundy-dark) 50%,
+            #26070f 100%);
+    box-shadow: 0 -40px 95px rgba(0, 0, 0, 0.82);
+}
+
+.explore-floating-frame {
+    box-shadow: 0 28px 55px -18px rgba(0, 0, 0, 0.8);
+    border: 1px solid rgba(212, 175, 55, 0.28);
+}
+
+.explore-scrolly-row {
+    opacity: 0.28;
+    transform: translateY(16px);
+    transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.explore-scrolly-row[data-active='true'] {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.explore-scrolly-rule {
+    transform: scaleX(0.16);
+    transform-origin: left center;
+    opacity: 0.35;
+    transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+}
+
+.explore-scrolly-row[data-active='true'] .explore-scrolly-rule {
+    transform: scaleX(1);
+    opacity: 1;
+}

@@ -1,0 +1,61 @@
+.words-lookbook-canvas {
+    background: linear-gradient(180deg, #360c16 0%, #2a0811 100%);
+}
+
+.words-ribbon-mask {
+    -webkit-mask-image: linear-gradient(to right,
+            transparent 0%,
+            black 7%,
+            black 93%,
+            transparent 100%);
+    mask-image: linear-gradient(to right,
+            transparent 0%,
+            black 7%,
+            black 93%,
+            transparent 100%);
+}
+
+@keyframes words-marquee-left {
+    0% {
+        transform: translate3d(0, 0, 0);
+    }
+
+    100% {
+        transform: translate3d(-50%, 0, 0);
+    }
+}
+
+@keyframes words-marquee-right {
+    0% {
+        transform: translate3d(-50%, 0, 0);
+    }
+
+    100% {
+        transform: translate3d(0, 0, 0);
+    }
+}
+
+.words-track-left {
+    animation: words-marquee-left 54s linear infinite;
+}
+
+.words-track-right {
+    animation: words-marquee-right 58s linear infinite;
+}
+
+.words-ribbon:hover .words-track-left,
+.words-ribbon:hover .words-track-right {
+    animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .words-track-left,
+    .words-track-right {
+        animation: none;
+    }
+
+    .words-ribbon {
+        overflow-x: auto;
+    }
+}

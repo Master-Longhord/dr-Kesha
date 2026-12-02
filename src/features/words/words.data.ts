@@ -1,0 +1,15 @@
+export const BOOK_QUOTES: ReadonlyArray<string> = [
+    'Root Yourself in God’s Love First, when every other thing fades, dreams, relationships, expectations, it is His love that steadies and rebuilds you.',
+    'Because, sometimes, true healing begins when we dare to sit with our younger selves, the girl (or boy) who dreamed boldly, loved fully, and carried hope like a crown.',
+    'What feels like a delay or detour isn’t denial, it’s often divine redirection. Purpose sometimes wears unexpected clothes.',
+    'Anyone who requires you to dim your light to stay close, was never your safe place to begin with.',
+    'Protect your heart but never harden it... Remember, softness is a strength not a weakness.',
+    'You don’t owe anyone your silence.',
+    'Forgiveness isn’t about keeping score; it’s about keeping faith.',
+    'Don’t wait for an apology or repentance just forgive. That is lighter and far more easy to carry no matter how hard it initially seems.',
+    "It's the small steps that progress you towards major transformation.",
+    'When you make progress, celebrate, but keep your wits about you... you are not powerless, you are not the sum of your past mistakes, you are not helpless.',
+    'The trials, though still painful, were not overpowering because I knew who I was and Whose I was.',
+    'Rest is His idea. Performance and striving is our idea.',
+    'Above all, I hope you see that to live in this world requires both grit, to endure, and grace, to enjoy.',
+];

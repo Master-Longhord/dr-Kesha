@@ -1,0 +1,74 @@
+@import "tailwindcss";
+@import "./variables.css";
+@import "./typography.css";
+
+@layer base {
+    html {
+        font-family: var(--font-sans);
+        background-color: var(--surface-cream);
+        color: var(--text-ink);
+        line-height: 1.65;
+        scroll-behavior: smooth;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+        overflow-x: clip;
+        min-height: 100vh;
+        background-color: var(--surface-cream);
+        color: var(--text-ink);
+    }
+}
+
+@layer components {
+    .btn-primary {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        background-color: var(--brand-burgundy);
+        color: var(--surface-cream);
+        font-family: var(--font-sans);
+        font-weight: 600;
+        font-size: 0.8125rem;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        padding: 0.85rem 1.75rem;
+        border-radius: 8px;
+        border: none;
+        cursor: pointer;
+        text-decoration: none;
+        transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .btn-primary:hover {
+        background-color: var(--brand-burgundy-dark);
+        transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        background-color: transparent;
+        color: var(--brand-burgundy);
+        font-family: var(--font-sans);
+        font-weight: 600;
+        font-size: 0.8125rem;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        padding: 0.85rem 1.75rem;
+        border-radius: 8px;
+        border: 1px solid rgba(72, 21, 34, 0.28);
+        cursor: pointer;
+        text-decoration: none;
+        transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn-secondary:hover {
+        background-color: rgba(72, 21, 34, 0.05);
+        border-color: var(--brand-burgundy);
+    }
+}

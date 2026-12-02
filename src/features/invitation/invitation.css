@@ -1,0 +1,25 @@
+.invitation-olive-bg {
+    background: linear-gradient(180deg,
+            #3a3d17 0%,
+            #4c5020 55%,
+            #3e4119 100%);
+}
+
+.invitation-cream-card {
+    background-color: var(--surface-cream);
+    border: 1px solid rgba(212, 175, 55, 0.28);
+    box-shadow: 0 18px 40px -18px rgba(18, 20, 6, 0.45);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.invitation-cream-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(212, 175, 55, 0.65);
+    box-shadow: 0 24px 48px -18px rgba(18, 20, 6, 0.58);
+}
+
+.invitation-burgundy-banner {
+    background: linear-gradient(135deg, #481522 0%, #360c16 100%);
+    border: 1px solid rgba(212, 175, 55, 0.28);
+    box-shadow: 0 20px 44px -16px rgba(24, 6, 10, 0.45);
+}

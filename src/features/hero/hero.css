@@ -1,0 +1,28 @@
+.hero-canvas {
+    background: radial-gradient(ellipse 90% 80% at 50% 42%,
+            #fbf7ee 0%,
+            #f8ebe5 58%,
+            #f3dcd3 100%);
+}
+
+.pendulum-arm {
+    will-change: transform;
+}
+
+.knife-layer {
+    will-change: clip-path;
+}
+
+.pendulum-wire {
+    width: 1.5px;
+    background: linear-gradient(to bottom,
+            rgba(72, 21, 34, 0.72) 0%,
+            rgba(158, 71, 52, 0.85) 70%,
+            rgba(72, 21, 34, 0.85) 100%);
+}
+
+.pendulum-bob {
+    background-color: #481522;
+    border: 1.5px solid #e9e0d5;
+    box-shadow: 0 12px 26px -8px rgba(72, 21, 34, 0.35);
+}
