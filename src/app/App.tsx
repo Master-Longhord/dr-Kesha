@@ -17,13 +17,13 @@ export default function App() {
         <AppProviders>
             <PageLayout>
                 <HeroSection />
-                <AuthorSection />
                 <BookSection />
                 <ExploreSection />
                 <InvitationSection />
                 <DevotionalFormatSection />
                 <WordsSection />
                 <LaunchDetails />
+                <AuthorSection />
                 <NewsletterSection />
                 <FaqSection />
             </PageLayout>
