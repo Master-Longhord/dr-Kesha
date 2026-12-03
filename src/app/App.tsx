@@ -27,6 +27,7 @@ export default function App() {
                 <NewsletterSection />
                 <FaqSection />
             </PageLayout>
+            <PreOrderPopup />
 
             <PreOrderPopup />
         </AppProviders>

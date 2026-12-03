@@ -14,10 +14,10 @@ export function AuthorSection() {
                         <div className="aspect-[4/4.6] overflow-hidden rounded-lg bg-sand">
                             {!imgError ? (
                                 <img
-                                    src="/assets/authors/dr-kesha.jpg"
+                                    src="/assets/authors/drKesha1.jpeg"
                                     alt={siteConfig.author.name}
                                     onError={() => setImgError(true)}
-                                    className="h-full w-full object-cover object-center"
+                                    className="h-full w-full object-cover object-top"
                                 />
                             ) : (
                                 <div className="flex h-full w-full flex-col items-center justify-center p-8 text-center text-ink-muted">

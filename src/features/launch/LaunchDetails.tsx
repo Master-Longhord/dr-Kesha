@@ -1,6 +1,5 @@
-import { useState } from 'react';
-import { CheckCircle2 } from 'lucide-react';
 import { Container } from '@/components/ui/Container';
+import { openPreOrderModal } from './bankDetails.data';
 
 const FORMATS = [
     {
@@ -24,15 +23,6 @@ const FORMATS = [
 ] as const;
 
 export function LaunchDetails() {
-    const [selected, setSelected] = useState<string | null>(null);
-
-    const handleReserve = (formatName: string) => {
-        setSelected(formatName);
-        document
-            .getElementById('newsletter')
-            ?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    };
-
     return (
         <section id="launch" className="bg-cream pt-20 pb-12 sm:pt-28 text-ink">
             <Container>
@@ -74,25 +64,15 @@ export function LaunchDetails() {
 
                             <button
                                 type="button"
-                                onClick={() => handleReserve(fmt.name)}
+                                onClick={() => openPreOrderModal(fmt.name)}
                                 className={`mt-7 w-full ${fmt.featured ? 'btn-primary' : 'btn-secondary'
                                     }`}
                             >
-                                Pre-order on Amazon
+                                Pre-order Copy
                             </button>
                         </div>
                     ))}
                 </div>
-
-                {selected && (
-                    <div className="mt-8 flex items-center gap-2.5 rounded-lg bg-tint-olive px-5 py-3 text-xs text-ink">
-                        <CheckCircle2 className="h-4 w-4 shrink-0 text-olive-700" />
-                        <span>
-                            <strong>{selected}</strong> selected — join the launch list below
-                            for release-date updates and direct Amazon links.
-                        </span>
-                    </div>
-                )}
             </Container>
         </section>
     );

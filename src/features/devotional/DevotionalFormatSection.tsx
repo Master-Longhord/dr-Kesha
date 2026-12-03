@@ -59,10 +59,10 @@ export function DevotionalFormatSection() {
                             <div className="aspect-[4/4.5] overflow-hidden rounded-lg bg-sand">
                                 {!photoError ? (
                                     <img
-                                        src="/assets/authors/dr-kesha-story.jpg"
+                                        src="/assets/authors/drKesha2.jpeg"
                                         alt="Dr. Kesha Christie"
                                         onError={() => setPhotoError(true)}
-                                        className="h-full w-full object-cover object-center"
+                                        className="h-full w-full object-cover object-top"
                                     />
                                 ) : (
                                     <div className="flex h-full w-full flex-col items-center justify-center p-8 text-center text-ink-muted">

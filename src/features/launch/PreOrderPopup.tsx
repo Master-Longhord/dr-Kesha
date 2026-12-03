@@ -1,13 +1,46 @@
 import { useEffect, useState } from 'react';
-import { ArrowRight, X } from 'lucide-react';
+import { Check, Copy, X } from 'lucide-react';
 import { siteConfig } from '@/config/site.config';
+import {
+    NCB_BANK_DETAILS,
+    NCB_FULL_COPY_TEXT,
+    OPEN_PREORDER_EVENT,
+} from './bankDetails.data';
 
 const STORAGE_KEY = 'dr_kesha_preorder_popup_seen';
-const PREORDER_TARGET = '#launch'; // Replace with a full URL (e.g. 'https://amazon.com/...') if linking off-site
+const FORMAT_OPTIONS = ['Hardcover', 'Paperback', 'Kindle (eBook)'] as const;
 
 export function PreOrderPopup() {
     const [isOpen, setIsOpen] = useState(false);
+    const [selectedFormat, setSelectedFormat] = useState<string>('Hardcover');
     const [coverError, setCoverError] = useState(false);
+    const [copiedField, setCopiedField] = useState<'account' | 'all' | null>(
+        null
+    );
+
+    const closePopup = () => {
+        setIsOpen(false);
+        try {
+            window.sessionStorage.setItem(STORAGE_KEY, 'true');
+        } catch {
+            // Ignore storage errors
+        }
+    };
+
+    useEffect(() => {
+        const handleOpenRequest = (event: Event) => {
+            const customEvent = event as CustomEvent<{ format?: string }>;
+            if (customEvent.detail?.format) {
+                setSelectedFormat(customEvent.detail.format);
+            }
+            setIsOpen(true);
+        };
+
+        window.addEventListener(OPEN_PREORDER_EVENT, handleOpenRequest);
+        return () => {
+            window.removeEventListener(OPEN_PREORDER_EVENT, handleOpenRequest);
+        };
+    }, []);
 
     useEffect(() => {
         try {
@@ -22,31 +55,16 @@ export function PreOrderPopup() {
 
         const openOnce = () => {
             if (triggered) return;
-
-            // Skip popping up if the visitor is already at the Pre-Order section
-            const launchEl = document.getElementById('launch');
-            if (launchEl) {
-                const rect = launchEl.getBoundingClientRect();
-                if (rect.top < window.innerHeight && rect.bottom > 0) {
-                    return;
-                }
-            }
-
             triggered = true;
             setIsOpen(true);
-            try {
-                window.sessionStorage.setItem(STORAGE_KEY, 'true');
-            } catch {
-                // Ignore storage errors
-            }
         };
 
-        const timerId = window.setTimeout(openOnce, 10000);
+        const timerId = window.setTimeout(openOnce, 5000);
 
         const handleScroll = () => {
             const scrollable =
                 document.documentElement.scrollHeight - window.innerHeight;
-            if (scrollable > 0 && window.scrollY / scrollable >= 0.35) {
+            if (scrollable > 0 && window.scrollY / scrollable >= 0.2) {
                 openOnce();
             }
         };
@@ -62,7 +80,7 @@ export function PreOrderPopup() {
         if (!isOpen) return;
 
         const handleKeyDown = (e: KeyboardEvent) => {
-            if (e.key === 'Escape') setIsOpen(false);
+            if (e.key === 'Escape') closePopup();
         };
 
         window.addEventListener('keydown', handleKeyDown);
@@ -71,18 +89,18 @@ export function PreOrderPopup() {
 
     if (!isOpen) return null;
 
-    const handleGoToPreOrder = () => {
-        setIsOpen(false);
-        if (PREORDER_TARGET.startsWith('http')) {
-            window.open(PREORDER_TARGET, '_blank', 'noopener,noreferrer');
-            return;
+    const copyText = async (text: string, field: 'account' | 'all') => {
+        try {
+            await navigator.clipboard.writeText(text);
+            setCopiedField(field);
+            window.setTimeout(() => setCopiedField(null), 2000);
+        } catch {
+            // Clipboard API unavailable
         }
-        const targetEl = document.querySelector(PREORDER_TARGET);
-        targetEl?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     };
 
-    const handleGoToNewsletter = () => {
-        setIsOpen(false);
+    const handleGoToLaunchList = () => {
+        closePopup();
         document
             .getElementById('newsletter')
             ?.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -97,35 +115,35 @@ export function PreOrderPopup() {
         >
             {/* Backdrop */}
             <div
-                onClick={() => setIsOpen(false)}
-                className="absolute inset-0 bg-burgundy-900/55 backdrop-blur-xs"
+                onClick={closePopup}
+                className="absolute inset-0 bg-burgundy-900/60 backdrop-blur-xs"
                 aria-hidden="true"
             />
 
-            {/* Modal Container */}
-            <div className="relative z-10 grid w-full max-w-2xl grid-cols-1 overflow-hidden rounded-2xl border border-burgundy-800/15 bg-cream text-ink shadow-xl sm:grid-cols-12">
+            {/* Modal */}
+            <div className="relative z-10 grid max-h-[92vh] w-full max-w-2xl grid-cols-1 overflow-y-auto rounded-2xl border border-burgundy-800/15 bg-cream text-ink shadow-xl sm:grid-cols-12">
                 <button
                     type="button"
-                    onClick={() => setIsOpen(false)}
+                    onClick={closePopup}
                     aria-label="Close pre-order pop-up"
                     className="absolute right-4 top-4 z-20 flex h-8 w-8 cursor-pointer items-center justify-center rounded-full text-ink-muted transition hover:bg-sand hover:text-burgundy-800"
                 >
                     <X className="h-4 w-4" />
                 </button>
 
-                {/* Left: Book Cover Panel */}
-                <div className="flex items-center justify-center bg-sand p-6 sm:col-span-5 sm:p-8">
-                    <div className="w-40 overflow-hidden rounded-md shadow-md sm:w-full">
+                {/* Left: Cover Visual */}
+                <div className="hidden sm:flex sm:col-span-5 items-center justify-center bg-sand p-7">
+                    <div className="w-full overflow-hidden rounded-md shadow-md">
                         {!coverError ? (
                             <img
-                                src="/assets/books/front-cover.jpg"
+                                src="/assets/books/bookCover.jpeg"
                                 alt={siteConfig.bookTitle}
                                 onError={() => setCoverError(true)}
                                 className="aspect-[1/1.42] w-full object-cover"
                             />
                         ) : (
                             <div className="flex aspect-[1/1.42] w-full flex-col justify-between bg-[#18100f] p-5 text-center text-cream">
-                                <span className="font-script text-xl text-[#c4262e]">
+                                <span className="font-script text-2xl text-[#c4262e]">
                                     Anchored
                                 </span>
                                 <div>
@@ -141,43 +159,125 @@ export function PreOrderPopup() {
                     </div>
                 </div>
 
-                {/* Right: Warm Editorial Call to Action */}
-                <div className="flex flex-col justify-center p-7 sm:col-span-7 sm:p-9">
-                    <p className="font-script text-2xl text-terracotta">
-                        Reserve your first-edition copy
+                {/* Right: Format Selector + Copyable NCB Account Details */}
+                <div className="flex flex-col justify-center p-6 sm:col-span-7 sm:p-8">
+                    <p className="font-script text-3xl text-terracotta">
+                        Reserve Your Copy
                     </p>
 
                     <h2
                         id="preorder-popup-title"
-                        className="mt-1 font-serif text-2xl font-bold leading-snug text-burgundy-800 sm:text-[1.65rem]"
+                        className="mt-0.5 font-serif text-xl font-bold leading-snug text-burgundy-800 sm:text-2xl"
                     >
                         {siteConfig.bookTitle}
                     </h2>
 
-                    <p className="mt-3 text-sm leading-relaxed text-ink-muted">
-                        Be among the first to read Dr. Kesha Christie’s newest devotional.
-                        Available to reserve in <strong className="text-ink">Kindle</strong>,{' '}
-                        <strong className="text-ink">Paperback</strong>, and{' '}
-                        <strong className="text-ink">Hardcover</strong>.
-                    </p>
+                    {/* Format Picker */}
+                    <div className="mt-4 flex flex-wrap gap-2">
+                        {FORMAT_OPTIONS.map((fmt) => {
+                            const active = fmt === selectedFormat;
+                            return (
+                                <button
+                                    key={fmt}
+                                    type="button"
+                                    onClick={() => setSelectedFormat(fmt)}
+                                    className={`cursor-pointer rounded-full px-3.5 py-1.5 text-xs font-medium transition ${active
+                                        ? 'bg-burgundy-800 text-cream'
+                                        : 'border border-burgundy-800/20 text-ink-muted hover:border-burgundy-800 hover:text-ink'
+                                        }`}
+                                >
+                                    {fmt}
+                                </button>
+                            );
+                        })}
+                    </div>
 
-                    <div className="mt-6 flex flex-col gap-3">
+                    {/* Copyable NCB Bank Account Box */}
+                    <div className="mt-5 rounded-xl border border-burgundy-800/15 bg-sand/70 p-4 text-xs">
+                        <div className="flex items-center justify-between gap-2 border-b border-burgundy-800/10 pb-2.5">
+                            <span className="font-semibold text-burgundy-800">
+                                Direct Bank Transfer ({NCB_BANK_DETAILS.currency})
+                            </span>
+                            <button
+                                type="button"
+                                onClick={() => copyText(NCB_FULL_COPY_TEXT, 'all')}
+                                className="inline-flex cursor-pointer items-center gap-1 font-medium text-terracotta hover:text-burgundy-800"
+                            >
+                                {copiedField === 'all' ? (
+                                    <>
+                                        <Check className="h-3.5 w-3.5" />
+                                        <span>All Copied</span>
+                                    </>
+                                ) : (
+                                    <>
+                                        <Copy className="h-3.5 w-3.5" />
+                                        <span>Copy All</span>
+                                    </>
+                                )}
+                            </button>
+                        </div>
+
+                        <dl className="mt-3 space-y-1.5 text-ink">
+                            <div className="flex justify-between gap-3">
+                                <dt className="text-ink-muted">Bank:</dt>
+                                <dd className="text-right font-medium">
+                                    {NCB_BANK_DETAILS.bank}
+                                </dd>
+                            </div>
+                            <div className="flex justify-between gap-3">
+                                <dt className="text-ink-muted">Account Name:</dt>
+                                <dd className="text-right font-medium">
+                                    {NCB_BANK_DETAILS.accountName}
+                                </dd>
+                            </div>
+                            <div className="flex justify-between gap-3">
+                                <dt className="text-ink-muted">Branch:</dt>
+                                <dd className="text-right font-medium">
+                                    {NCB_BANK_DETAILS.branch}
+                                </dd>
+                            </div>
+                            <div className="flex items-center justify-between gap-3 pt-1">
+                                <dt className="text-ink-muted">
+                                    Account # ({NCB_BANK_DETAILS.accountType}):
+                                </dt>
+                                <dd className="flex items-center gap-2 font-mono text-sm font-bold text-burgundy-800">
+                                    <span>{NCB_BANK_DETAILS.accountNumber}</span>
+                                    <button
+                                        type="button"
+                                        onClick={() =>
+                                            copyText(NCB_BANK_DETAILS.accountNumber, 'account')
+                                        }
+                                        aria-label="Copy account number"
+                                        className="inline-flex cursor-pointer items-center gap-1 rounded bg-burgundy-800 px-2 py-1 font-sans text-[10px] font-semibold uppercase tracking-wide text-cream transition hover:bg-burgundy-900"
+                                    >
+                                        {copiedField === 'account' ? (
+                                            <>
+                                                <Check className="h-3 w-3" />
+                                                <span>Copied</span>
+                                            </>
+                                        ) : (
+                                            <>
+                                                <Copy className="h-3 w-3" />
+                                                <span>Copy</span>
+                                            </>
+                                        )}
+                                    </button>
+                                </dd>
+                            </div>
+                        </dl>
+                    </div>
+
+                    <div className="mt-4 flex flex-col gap-2.5">
                         <button
                             type="button"
-                            onClick={handleGoToPreOrder}
+                            onClick={handleGoToLaunchList}
                             className="btn-primary w-full"
                         >
-                            <span>Pre-Order Your Copy</span>
-                            <ArrowRight className="h-4 w-4" />
+                            Join Launch List for Updates
                         </button>
-
-                        <button
-                            type="button"
-                            onClick={handleGoToNewsletter}
-                            className="cursor-pointer py-1.5 text-center text-xs font-medium text-ink-muted underline decoration-burgundy-800/30 underline-offset-4 transition hover:text-burgundy-800"
-                        >
-                            Not ready yet? Join the launch list
-                        </button>
+                        <p className="text-center text-[11px] text-ink-muted">
+                            Release date: [TBC] • Amazon links opening soon
+                        </p>
                     </div>
                 </div>
             </div>

@@ -1,4 +1,5 @@
 import { Container } from '@/components/ui/Container';
+import { openPreOrderModal } from '@/features/launch/bankDetails.data';
 
 const NAV_LINKS = [
     { label: 'About', href: '#author' },
@@ -37,12 +38,13 @@ export function Navbar() {
                     ))}
                 </nav>
 
-                <a
-                    href="#launch"
-                    className="rounded-full bg-burgundy-800 px-5 py-2 text-xs font-semibold tracking-wide text-cream transition hover:bg-burgundy-900"
+                <button
+                    type="button"
+                    onClick={() => openPreOrderModal()}
+                    className="cursor-pointer rounded-full bg-burgundy-800 px-5 py-2 text-xs font-semibold tracking-wide text-cream transition hover:bg-burgundy-900"
                 >
                     Pre-Order
-                </a>
+                </button>
             </Container>
         </header>
     );
