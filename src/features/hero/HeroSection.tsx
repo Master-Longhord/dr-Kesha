@@ -7,8 +7,8 @@ import './hero.css';
 const GRAVITY = 9.81;
 const VIRTUAL_LENGTH_METERS = 1.25;
 const OMEGA = Math.sqrt(GRAVITY / VIRTUAL_LENGTH_METERS);
-const DESKTOP_AMPLITUDE_RAD = 1.06; // ~61deg on desktop
-const MOBILE_AMPLITUDE_RAD = 0.74; // ~42deg on portrait phones so the cord clears the full text
+const DESKTOP_AMPLITUDE_RAD = 1.06;
+const MOBILE_AMPLITUDE_RAD = 0.74;
 const MAX_DRAG_ANGLE_RAD = 1.18;
 
 function clamp(val: number, min: number, max: number) {
@@ -20,6 +20,8 @@ export function HeroSection() {
     const armRef = useRef<HTMLDivElement>(null);
     const gritLayerRef = useRef<HTMLDivElement>(null);
     const graceLayerRef = useRef<HTMLDivElement>(null);
+    const leftPhotoRef = useRef<HTMLDivElement>(null);
+    const rightPhotoRef = useRef<HTMLDivElement>(null);
     const [isDragging, setIsDragging] = useState(false);
 
     const physicsRef = useRef({
@@ -42,7 +44,6 @@ export function HeroSection() {
         const getResponsiveBaseAmplitude = () => {
             const { width, height } = heroEl.getBoundingClientRect();
             if (width <= 0 || height <= 0) return DESKTOP_AMPLITUDE_RAD;
-            // On portrait / mobile viewports, use a fixed 42deg sweep so the cord clears the text cleanly
             return width < 640 ? MOBILE_AMPLITUDE_RAD : DESKTOP_AMPLITUDE_RAD;
         };
 
@@ -62,6 +63,15 @@ export function HeroSection() {
 
             gritEl.style.clipPath = `polygon(0% 0%, 50% 0%, ${bottomX}% 100%, 0% 100%)`;
             graceEl.style.clipPath = `polygon(50% 0%, 100% 0%, 100% 100%, ${bottomX}% 100%)`;
+
+            // Subtle breathing emphasis on the flanking portraits without slicing faces
+            const normalized = clamp(theta / DESKTOP_AMPLITUDE_RAD, -1, 1);
+            if (leftPhotoRef.current) {
+                leftPhotoRef.current.style.opacity = String(0.84 + normalized * 0.16);
+            }
+            if (rightPhotoRef.current) {
+                rightPhotoRef.current.style.opacity = String(0.84 - normalized * 0.16);
+            }
         };
 
         const initialTarget = getResponsiveBaseAmplitude();
@@ -165,6 +175,32 @@ export function HeroSection() {
             ref={heroRef}
             className="hero-canvas relative h-[calc(100dvh-64px)] min-h-[540px] max-h-[960px] w-full overflow-hidden select-none text-ink"
         >
+            {/* Left Mid-Size Portrait (Asymmetric Upper-Left) */}
+            <div
+                ref={leftPhotoRef}
+                aria-hidden="true"
+                className="pointer-events-none absolute left-6 top-[16%] z-10 hidden w-40 overflow-hidden rounded-lg bg-sand shadow-sm transition-opacity duration-200 md:block lg:left-12 lg:w-48 xl:left-20 xl:w-52"
+            >
+                <img
+                    src="/assets/authors/drKesha1.jpeg"
+                    alt=""
+                    className="aspect-[3/3.8] w-full object-cover object-top"
+                />
+            </div>
+
+            {/* Right Mid-Size Portrait (Asymmetric Lower-Right) */}
+            <div
+                ref={rightPhotoRef}
+                aria-hidden="true"
+                className="pointer-events-none absolute bottom-[15%] right-6 z-10 hidden w-40 overflow-hidden rounded-lg bg-sand shadow-sm transition-opacity duration-200 md:block lg:right-12 lg:w-48 xl:right-20 xl:w-52"
+            >
+                <img
+                    src="/assets/authors/drKesha2.jpeg"
+                    alt=""
+                    className="aspect-[3/3.8] w-full object-cover object-top"
+                />
+            </div>
+
             {/* Top Pivot */}
             <div
                 aria-hidden="true"
@@ -213,7 +249,7 @@ export function HeroSection() {
                 aria-hidden="true"
                 className="knife-layer pointer-events-none absolute inset-0 z-20 flex flex-col items-center justify-center px-6 pb-24 sm:pb-10 text-center"
             >
-                <p className="font-script text-xl text-olive-700 sm:text-3xl">
+                <p className="font-script text-3xl text-olive-700 sm:text-4xl">
                     A Christian Devotional &amp; Memoir
                 </p>
                 <h2 className="mt-3 max-w-3xl font-serif text-[2.15rem] font-extrabold uppercase leading-[0.94] tracking-tight text-burgundy-800 sm:text-6xl lg:text-[5.15rem]">

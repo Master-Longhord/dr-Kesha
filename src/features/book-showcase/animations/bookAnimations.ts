@@ -12,7 +12,7 @@ export interface ProceduralBookRig {
 }
 
 const BOOK_COVER_ASSETS = {
-    front: '/assets/books/front-cover.jpg',
+    front: '/assets/books/bookCover1.jpeg',
     back: '/assets/books/back-cover.jpg',
     spine: '/assets/books/spine.jpg',
 } as const;

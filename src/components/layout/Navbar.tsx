@@ -11,16 +11,13 @@ const NAV_LINKS = [
 
 export function Navbar() {
     return (
-        <header className="sticky top-0 z-40 border-b border-burgundy-800/10 bg-cream/95 py-3.5 backdrop-blur-md">
+        <header className="sticky top-0 z-40 border-b border-burgundy-800/10 bg-cream/95 py-3 backdrop-blur-md">
             <Container className="flex items-center justify-between gap-4">
                 <a
                     href="#hero"
-                    className="flex items-center gap-3 text-sm font-semibold tracking-tight text-burgundy-800"
+                    className="font-script whitespace-nowrap text-2xl leading-none text-burgundy-800 transition hover:text-terracotta sm:text-[1.85rem]"
                 >
-                    <span className="flex h-8 w-8 items-center justify-center rounded-sm bg-burgundy-800 font-serif text-xs font-bold text-cream">
-                        KC
-                    </span>
-                    <span className="hidden sm:inline">Dr. Kesha Christie</span>
+                    Dr. Kesha Christie
                 </a>
 
                 <nav
