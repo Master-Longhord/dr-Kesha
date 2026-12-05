@@ -8,7 +8,6 @@ import {
 } from './bankDetails.data';
 
 const STORAGE_KEY = 'dr_kesha_preorder_popup_seen';
-const FORMAT_OPTIONS = ['Hardcover', 'Paperback', 'Kindle (eBook)'] as const;
 
 export function PreOrderPopup() {
     const [isOpen, setIsOpen] = useState(false);
@@ -136,13 +135,13 @@ export function PreOrderPopup() {
                     <div className="w-full overflow-hidden rounded-md shadow-md">
                         {!coverError ? (
                             <img
-                                src="/assets/books/bookCover.jpeg"
+                                src="/assets/books/bookCover1.jpeg"
                                 alt={siteConfig.bookTitle}
                                 onError={() => setCoverError(true)}
-                                className="aspect-[1/1.42] w-full object-cover"
+                                className="aspect-[1/1.44] w-full object-cover"
                             />
                         ) : (
-                            <div className="flex aspect-[1/1.42] w-full flex-col justify-between bg-[#18100f] p-5 text-center text-cream">
+                            <div className="flex aspect-[1/1.44] w-full flex-col justify-between bg-[#18100f] p-5 text-center text-cream">
                                 <span className="font-script text-2xl text-[#c4262e]">
                                     Anchored
                                 </span>
@@ -159,7 +158,7 @@ export function PreOrderPopup() {
                     </div>
                 </div>
 
-                {/* Right: Format Selector + Copyable NCB Account Details */}
+                {/* Right: Active Format + Copyable NCB Account Details */}
                 <div className="flex flex-col justify-center p-6 sm:col-span-7 sm:p-8">
                     <p className="font-script text-3xl text-terracotta">
                         Reserve Your Copy
@@ -172,24 +171,14 @@ export function PreOrderPopup() {
                         {siteConfig.bookTitle}
                     </h2>
 
-                    {/* Format Picker */}
-                    <div className="mt-4 flex flex-wrap gap-2">
-                        {FORMAT_OPTIONS.map((fmt) => {
-                            const active = fmt === selectedFormat;
-                            return (
-                                <button
-                                    key={fmt}
-                                    type="button"
-                                    onClick={() => setSelectedFormat(fmt)}
-                                    className={`cursor-pointer rounded-full px-3.5 py-1.5 text-xs font-medium transition ${active
-                                        ? 'bg-burgundy-800 text-cream'
-                                        : 'border border-burgundy-800/20 text-ink-muted hover:border-burgundy-800 hover:text-ink'
-                                        }`}
-                                >
-                                    {fmt}
-                                </button>
-                            );
-                        })}
+                    {/* Edition Status */}
+                    <div className="mt-4 flex flex-wrap items-center gap-2">
+                        <span className="rounded-full bg-burgundy-800 px-3.5 py-1.5 text-xs font-medium text-cream">
+                            {selectedFormat} Edition
+                        </span>
+                        <span className="rounded-full border border-burgundy-800/15 px-3.5 py-1.5 text-xs text-ink-muted">
+                            Paperback — Coming Soon
+                        </span>
                     </div>
 
                     {/* Copyable NCB Bank Account Box */}
@@ -276,7 +265,7 @@ export function PreOrderPopup() {
                             Join Launch List for Updates
                         </button>
                         <p className="text-center text-[11px] text-ink-muted">
-                            Release date: [TBC] • Amazon links opening soon
+                            Release date: [TBC]
                         </p>
                     </div>
                 </div>
